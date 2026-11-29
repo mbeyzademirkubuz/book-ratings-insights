@@ -2,7 +2,16 @@
 
 import streamlit as st
 
-from app_data import format_p_value, get_books, get_series, show_figure
+from app_data import (
+    COVER_COLUMN,
+    COVER_ROW_HEIGHT,
+    add_covers,
+    format_p_value,
+    get_books,
+    get_series,
+    show_figure,
+    table_height,
+)
 from bookinsights.analysis import (
     author_careers,
     author_spread,
@@ -79,7 +88,7 @@ default = "Harry Potter (J.K. Rowling)"
 choice = st.selectbox(
     "Series", options, index=options.index(default) if default in options else 0
 )
-books_in_series = series[labels == choice].sort_values("series_number")
+books_in_series = add_covers(series[labels == choice].sort_values("series_number"))
 
 show_figure(
     plot_book_ratings(
@@ -89,6 +98,7 @@ show_figure(
 st.dataframe(
     books_in_series[
         [
+            "cover",
             "series_number",
             "title",
             "kind",
@@ -98,14 +108,18 @@ st.dataframe(
         ]
     ],
     hide_index=True,
+    row_height=COVER_ROW_HEIGHT,
+    height=table_height(len(books_in_series)),
+    placeholder="",  # empty cells for the books without a cover
     column_config={
+        "cover": COVER_COLUMN,
         "series_number": st.column_config.NumberColumn("#", format="%g"),
         "title": "Title",
         "kind": "Kind",
         "average_rating": st.column_config.NumberColumn("Rating", format="%.2f"),
-        "rating_diff": st.column_config.NumberColumn("vs first book", format="%+.2f"),
+        "rating_diff": st.column_config.NumberColumn("vs first", format="%+.2f"),
         "ratings_ratio": st.column_config.NumberColumn(
-            "Ratings vs first book",
+            "Ratings vs first",
             format="percent",
             help="Number of ratings as a share of those of the first book.",
         ),
@@ -175,7 +189,7 @@ default = "Stephen King"
 author = st.selectbox(
     "Author", authors, index=authors.index(default) if default in authors else 0
 )
-author_books = careers[careers["main_author"] == author]
+author_books = add_covers(careers[careers["main_author"] == author])
 
 show_figure(
     plot_book_ratings(author_books, "publication_year", "Publication year", author)
@@ -183,6 +197,7 @@ show_figure(
 st.dataframe(
     author_books[
         [
+            "cover",
             "position",
             "publication_year",
             "title",
@@ -192,7 +207,11 @@ st.dataframe(
         ]
     ],
     hide_index=True,
+    row_height=COVER_ROW_HEIGHT,
+    height=table_height(len(author_books)),
+    placeholder="",  # empty cells for the books without a cover
     column_config={
+        "cover": COVER_COLUMN,
         "position": "#",
         "publication_year": st.column_config.NumberColumn("Year", format="%d"),
         "title": "Title",

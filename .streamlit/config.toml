@@ -1,0 +1,18 @@
+# Look of the Streamlit app: a white background with the colors of the palette
+# "#f9dbbd", "#ffa5ab", "#da627d", "#a53860", "#450920" and serif headings
+[theme]
+base = "light"
+primaryColor = "#a53860"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#fff1f2"
+textColor = "#450920"
+linkColor = "#a53860"
+borderColor = "#f7d3d6"
+dataframeHeaderBackgroundColor = "#fde3e5"
+# Used by the line under the subtitle of the home page
+redColor = "#da627d"
+headingFont = "serif"
+baseRadius = "0.6rem"
+
+[browser]
+gatherUsageStats = false

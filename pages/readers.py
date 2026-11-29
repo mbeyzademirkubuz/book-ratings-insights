@@ -3,11 +3,14 @@
 import streamlit as st
 
 from app_data import (
+    COVER_COLUMN,
+    COVER_ROW_HEIGHT,
     get_books,
     get_rating_shares,
     get_ratings,
     get_users,
     show_figure,
+    table_height,
 )
 from bookinsights.analysis import correlate_with_activity, summarize_by_activity
 from bookinsights.plots import plot_activity_profiles, plot_rating_shares
@@ -105,7 +108,7 @@ for column, (measure, (label, fmt)) in zip(columns, MEASURES.items()):
 ratings = get_ratings()
 books = get_books()
 user_ratings = ratings[ratings["user_id"] == user_id].merge(
-    books[["book_id", "title", "main_author", "average_rating"]], on="book_id"
+    books[["book_id", "cover", "title", "main_author", "average_rating"]], on="book_id"
 )
 user_shares = (
     user_ratings["rating"]
@@ -120,9 +123,15 @@ disagreements = user_ratings.loc[
     user_ratings["difference"].abs().sort_values(ascending=False).index[:5]
 ]
 st.dataframe(
-    disagreements[["title", "main_author", "rating", "average_rating", "difference"]],
+    disagreements[
+        ["cover", "title", "main_author", "rating", "average_rating", "difference"]
+    ],
     hide_index=True,
+    row_height=COVER_ROW_HEIGHT,
+    height=table_height(len(disagreements)),
+    placeholder="",  # empty cells for the books without a cover
     column_config={
+        "cover": COVER_COLUMN,
         "title": "Title",
         "main_author": "Author",
         "rating": st.column_config.NumberColumn("Their rating", format="%d ⭐"),

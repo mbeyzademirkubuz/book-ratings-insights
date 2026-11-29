@@ -2,7 +2,14 @@
 
 import streamlit as st
 
-from app_data import format_p_value, get_books, show_figure
+from app_data import (
+    COVER_COLUMN,
+    COVER_ROW_HEIGHT,
+    format_p_value,
+    get_books,
+    show_figure,
+    table_height,
+)
 from bookinsights.analysis import (
     correlate_with_rating,
     summarize_by_group,
@@ -12,6 +19,7 @@ from bookinsights.analysis import (
 from bookinsights.plots import plot_popularity_vs_rating, plot_ratings_by_group
 
 BOOK_COLUMNS = {
+    "cover": COVER_COLUMN,
     "title": "Title",
     "main_author": "Author",
     "publication_year": st.column_config.NumberColumn("Year", format="%d"),
@@ -89,6 +97,9 @@ st.dataframe(
     in_genre.nlargest(10, sort_column)[list(BOOK_COLUMNS)],
     hide_index=True,
     column_config=BOOK_COLUMNS,
+    row_height=COVER_ROW_HEIGHT,
+    height=table_height(10),
+    placeholder="",  # empty cells for the books without a cover
 )
 
 # ------------------------------------------------------------------ popularity

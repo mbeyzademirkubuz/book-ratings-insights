@@ -1,0 +1,151 @@
+/* Extra style of the Streamlit app, on top of the theme in .streamlit/config.toml */
+
+/* Thin line under the bar with the pages */
+header[data-testid="stHeader"] {
+    border-bottom: 1px solid #f7d3d6;
+}
+
+/* Covers of the most rated books on the home page */
+.covers {
+    display: flex;
+    gap: 12px;
+}
+
+.cover {
+    flex: 1;
+    min-width: 0;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(69, 9, 32, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(69, 9, 32, 0.3);
+}
+
+/* Cards of the six answers and number cards: they lift when hovered */
+[class*="st-key-answer"],
+[data-testid="stMetric"] {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+[class*="st-key-answer"]:hover,
+[data-testid="stMetric"]:hover {
+    transform: translateY(-4px);
+    border-color: #da627d;
+    box-shadow: 0 10px 24px rgba(165, 56, 96, 0.15);
+}
+
+/* ------------------------------------------------------------------ animations */
+
+/* Cards: they come from below, a bit smaller, and bounce slightly into place */
+@keyframes pop-in {
+    0% {
+        opacity: 0;
+        transform: translateY(70px) scale(0.85);
+    }
+    70% {
+        opacity: 1;
+        transform: translateY(-8px) scale(1.02);
+    }
+    100% {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Headings: they slide in from the left */
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(-80px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Charts and tables: they grow into place */
+@keyframes grow-in {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Text and controls: they rise and fade in */
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Only for the readers who did not ask for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+    /* The covers pop in one after the other when the page opens */
+    .cover {
+        animation: pop-in 0.7s ease-out backwards;
+    }
+    .cover:nth-child(1) { animation-delay: 0.20s; }
+    .cover:nth-child(2) { animation-delay: 0.28s; }
+    .cover:nth-child(3) { animation-delay: 0.36s; }
+    .cover:nth-child(4) { animation-delay: 0.44s; }
+    .cover:nth-child(5) { animation-delay: 0.52s; }
+    .cover:nth-child(6) { animation-delay: 0.60s; }
+    .cover:nth-child(7) { animation-delay: 0.68s; }
+    .cover:nth-child(8) { animation-delay: 0.76s; }
+
+    /* The other elements are revealed once, the first time they scroll into
+       view: animations.js marks them with data-watched, and then with
+       data-shown when they are seen. Without JavaScript nothing is hidden. */
+    .reveal-ready [data-watched]:not([data-shown]) {
+        opacity: 0;
+    }
+
+    :is([data-testid="stMetric"], [class*="st-key-answer"])[data-shown] {
+        animation: pop-in 0.8s ease-out backwards;
+    }
+
+    [data-testid="stHeading"][data-shown] {
+        animation: slide-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    }
+
+    :is([data-testid="stImage"], [data-testid="stDataFrame"])[data-shown] {
+        animation: grow-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    }
+
+    :is(
+        [data-testid="stMarkdown"],
+        [data-testid="stCaptionContainer"],
+        [data-testid="stSlider"],
+        [data-testid="stExpander"],
+        [data-testid="stAlert"],
+        [data-testid="stSelectbox"]
+    )[data-shown] {
+        animation: rise-in 0.6s ease-out backwards;
+    }
+
+    /* Cards side by side arrive one after the other, from left to right */
+    [data-testid="stColumn"]:nth-child(2) [data-shown] { animation-delay: 0.12s; }
+    [data-testid="stColumn"]:nth-child(3) [data-shown] { animation-delay: 0.24s; }
+    [data-testid="stColumn"]:nth-child(4) [data-shown] { animation-delay: 0.36s; }
+
+    /* The number cards of the home page come after the covers */
+    .st-key-home_numbers [data-testid="stColumn"]:nth-child(1) [data-shown] { animation-delay: 0.8s; }
+    .st-key-home_numbers [data-testid="stColumn"]:nth-child(2) [data-shown] { animation-delay: 0.92s; }
+    .st-key-home_numbers [data-testid="stColumn"]:nth-child(3) [data-shown] { animation-delay: 1.04s; }
+    .st-key-home_numbers [data-testid="stColumn"]:nth-child(4) [data-shown] { animation-delay: 1.16s; }
+}

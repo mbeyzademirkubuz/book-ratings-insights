@@ -5,12 +5,15 @@ import numpy as np
 
 from bookinsights.analysis import summarize_by_group, summarize_by_popularity
 
-# Colors shared by all the charts
-MAIN_COLOR = "#2a78d6"
-LIGHT_COLOR = "#c9dcf3"
+# Colors shared by all the charts, taken from the palette of the app. Text and
+# grid stay neutral gray, so that they do not compete with the data
+MAIN_COLOR = "#a53860"
+LIGHT_COLOR = "#ffa5ab"
 TEXT_COLOR = "#52514e"
-GRID_COLOR = "#d9d8d4"
-SECOND_COLOR = "#eb6834"  # for a second series of data
+GRID_COLOR = "#dddbdc"
+# For a second series of data: much darker than the main color, so that the two
+# stay distinct also for colorblind readers
+SECOND_COLOR = "#450920"
 
 
 def _style_axes(ax):
