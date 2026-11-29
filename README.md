@@ -96,7 +96,10 @@ they contain no analysis of their own.
 
 ## Setup
 
-Requires Python 3.12 or later.
+Requires Python 3.12 or later. Check the version with `python3 --version`: on
+macOS, `python3` may still be the older Python of the system. In that case, use
+the newer version explicitly when creating the environment, e.g.
+`python3.13 -m venv .venv`.
 
 ```bash
 git clone https://github.com/mbeyzademirkubuz/book-ratings-insights.git
@@ -127,7 +130,15 @@ single genre, series, author or reader:
 streamlit run app.py
 ```
 
-The app opens in the browser at <http://localhost:8501>.
+The app opens in the browser at <http://localhost:8501>. Use the bar at the top
+to move between its pages:
+
+| Page | What you can do |
+|---|---|
+| **Home** (`app.py`) | See the covers of the most rated books, the size of the data and the distribution of the average ratings, and read a short answer to each question, with a link to the page that explores it. |
+| **Books** (`pages/books.py`) | Compare the ratings by genre or by publication era (optionally leaving out the classics), with the Kruskal-Wallis test; list the highest rated or most rated books of a genre; split the books into popularity groups and check the Spearman correlation between popularity and rating. |
+| **Authors and series** (`pages/authors_and_series.py`) | Follow how the ratings change along a series, with the Wilcoxon signed-rank test, and look at a single series book by book; follow the ratings along an author's career, for all the books or the standalone ones only, and look at the books of a single author. |
+| **Readers** (`pages/readers.py`) | See how the stars are distributed, compare users who rate many books with the others, and look up a single reader, with the books where they disagree most with the average. |
 
 **Package.** The functions can also be used directly from Python, for example:
 
